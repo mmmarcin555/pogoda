@@ -1,0 +1,53 @@
+.uv-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.uv-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 0.25rem;
+  transition: color 0.5s ease;
+}
+
+.uv-label {
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 0.5s ease;
+}
+
+.uv-bar-wrap {
+  margin: 0.5rem 0;
+}
+
+.uv-bar-track {
+  height: 6px;
+  background: var(--glass-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.uv-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s ease;
+}
+
+.advice {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.max-uv {
+  font-size: 0.8rem;
+}

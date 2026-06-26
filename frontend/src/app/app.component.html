@@ -1,0 +1,70 @@
+<canvas #threeCanvas class="three-bg"></canvas>
+
+<div class="app-shell">
+  <header class="header glass">
+    <div class="header-left">
+      <span class="logo">⛅ WeatherApp</span>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Szukaj miasta…"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        (input)="onSearch()"
+        (blur)="showSearch.set(false)"
+        (focus)="showSearch.set(searchResults().length > 0)"
+      />
+      @if (showSearch() && searchResults().length > 0) {
+        <div class="search-dropdown glass">
+          @for (result of searchResults(); track result.lat) {
+            <button class="search-result" (mousedown)="selectResult(result.lat, result.lon)">
+              <span class="text-primary">{{ result.name }}</span>
+              <span class="text-muted">{{ result.country }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <button class="mode-btn" (click)="toggleDark()" [title]="darkMode() ? 'Tryb jasny' : 'Tryb ciemny'">
+      {{ darkMode() ? '☀️' : '🌙' }}
+    </button>
+  </header>
+
+  <main class="main-content">
+    @if (loading()) {
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <span class="text-secondary">Ładowanie pogody…</span>
+      </div>
+    }
+
+    @if (error() && !loading()) {
+      <div class="error-card glass">
+        <span>⚠️ {{ error() }}</span>
+      </div>
+    }
+
+    @if (weather(); as w) {
+      <div class="grid">
+        <div class="col-main">
+          <app-weather-card [weather]="w" />
+          <app-temperature-chart [weather]="w" />
+        </div>
+
+        <div class="col-side">
+          <div class="side-grid">
+            <app-wind-info [weather]="w" />
+            <app-uv-index [weather]="w" />
+            <app-sun-times [weather]="w" />
+          </div>
+
+          <app-city-list [cities]="cities()" (citySelected)="onCitySelected($event)" />
+        </div>
+      </div>
+    }
+  </main>
+</div>

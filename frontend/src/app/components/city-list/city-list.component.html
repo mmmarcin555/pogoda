@@ -1,0 +1,16 @@
+<div class="city-list-card glass">
+  <div class="card-title text-muted">🏙️ Popularne miasta</div>
+
+  <div class="cities">
+    @for (city of cities(); track city.id) {
+      <button class="city-item" (click)="select(city)">
+        <div class="city-emoji">{{ getCityEmoji(city) }}</div>
+        <div class="city-info">
+          <span class="city-name text-primary">{{ city.name }}</span>
+          <span class="city-country text-muted">{{ city.country }}</span>
+        </div>
+        <div class="city-temp text-primary">{{ getCityTemp(city) }}</div>
+      </button>
+    }
+  </div>
+</div>

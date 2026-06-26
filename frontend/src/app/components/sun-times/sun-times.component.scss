@@ -1,0 +1,73 @@
+.sun-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sun-arc {
+  padding: 0.25rem 0.5rem;
+}
+
+.arc-track {
+  position: relative;
+  height: 6px;
+  background: var(--glass-border);
+  border-radius: 3px;
+  overflow: visible;
+}
+
+.arc-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.sun-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.6));
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.sun-icon {
+  font-size: 1.2rem;
+}
+
+.time-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.time-label {
+  font-size: 0.75rem;
+}
+
+.day-length {
+  font-size: 0.85rem;
+  font-weight: 500;
+}

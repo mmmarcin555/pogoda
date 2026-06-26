@@ -1,0 +1,20 @@
+<div class="wind-card glass">
+  <div class="card-title text-muted">💨 Wiatr</div>
+
+  <div class="compass-wrap">
+    <div class="compass">
+      <span class="dir n">N</span>
+      <span class="dir e">E</span>
+      <span class="dir s">S</span>
+      <span class="dir w">W</span>
+      <div class="arrow" [ngStyle]="arrowStyle()">▲</div>
+    </div>
+  </div>
+
+  <div class="wind-speed text-primary">
+    {{ weather().current.wind_speed }} <span class="unit text-secondary">km/h</span>
+  </div>
+  <div class="wind-dir text-secondary">
+    {{ weather().current.wind_direction_label }} · {{ windStrength() }}
+  </div>
+</div>

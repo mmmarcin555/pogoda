@@ -1,0 +1,24 @@
+<div class="sun-card glass">
+  <div class="card-title text-muted">🌅 Wschód / Zachód</div>
+
+  <div class="sun-arc">
+    <div class="arc-track">
+      <div class="arc-fill" [style.width.%]="sunProgress()"></div>
+      <div class="sun-dot" [style.left.%]="sunProgress()">☀️</div>
+    </div>
+  </div>
+
+  <div class="times">
+    <div class="time-item">
+      <span class="sun-icon">🌄</span>
+      <span class="time-value text-primary">{{ sunrise() }}</span>
+      <span class="time-label text-muted">Wschód</span>
+    </div>
+    <div class="day-length text-secondary">{{ dayLength() }}</div>
+    <div class="time-item">
+      <span class="sun-icon">🌇</span>
+      <span class="time-value text-primary">{{ sunset() }}</span>
+      <span class="time-label text-muted">Zachód</span>
+    </div>
+  </div>
+</div>

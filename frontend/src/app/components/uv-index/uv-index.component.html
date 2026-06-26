@@ -1,0 +1,22 @@
+<div class="uv-card glass">
+  <div class="card-title text-muted">☀️ Indeks UV</div>
+
+  <div class="uv-value text-primary" [style.color]="weather().current.uv_color">
+    {{ weather().current.uv_index }}
+  </div>
+  <div class="uv-label" [style.color]="weather().current.uv_color">
+    {{ weather().current.uv_label }}
+  </div>
+
+  <div class="uv-bar-wrap">
+    <div class="uv-bar-track">
+      <div class="uv-bar-fill" [style.width.%]="uvPercent()" [style.background]="weather().current.uv_color"></div>
+    </div>
+  </div>
+
+  <div class="advice text-secondary">{{ advice() }}</div>
+
+  <div class="max-uv text-muted">
+    Maks. dziś: {{ weather().daily.uv_index_max }}
+  </div>
+</div>
